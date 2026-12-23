@@ -8,8 +8,8 @@ WORKDIR /opt/toolkit
 COPY pyproject.toml README.md ./
 COPY toolkit/ ./toolkit/
 RUN python -m pip install --no-cache-dir . \
-    && useradd --uid 10001 --create-home operator
+    && useradd --uid 10001 --create-home toolkituser
 
-USER operator
+USER toolkituser
 ENTRYPOINT ["devops-toolkit"]
 CMD ["--help"]
