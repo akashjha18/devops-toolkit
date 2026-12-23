@@ -1,0 +1,13 @@
+services:
+  toolkit:
+    build:
+      context: .
+    image: devops-toolkit:local
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./examples:/samples:ro
+    command: ["system"]
