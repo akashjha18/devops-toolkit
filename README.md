@@ -2,9 +2,10 @@
 
 [![Verify toolkit](https://github.com/akashjha18/devops-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/akashjha18/devops-toolkit/actions/workflows/ci.yml)
 
-Thirteen command-line tools for host health, network and TLS diagnostics,
-environment checks, log triage, and local file backups. Each prints one JSON
-document and sets an exit code that a scheduler or automation script can use.
+Nineteen command-line tools for host health, network and TLS diagnostics,
+environment checks, integrity audits, log triage, and local file backups. Each
+prints one JSON document and sets an exit code that a scheduler or automation
+script can use.
 
 ## Install
 
@@ -69,6 +70,12 @@ the full argument list. Use only endpoints you are authorized to check.
 | `devops-toolkit envcheck APP_ENV APP_SECRET` | Presence/emptiness check for required env vars without revealing values |
 | `devops-toolkit ports --proto tcp --port 8000` | Local listening TCP/UDP sockets filtered by protocol or port |
 | `devops-toolkit procs --sort cpu --limit 10` | Top host processes by CPU or memory without exposing command lines |
+| `devops-toolkit filehash README.md --algo sha256` | Streaming SHA-256, SHA-512 or BLAKE2b digest with constant-time `--expect` verify |
+| `devops-toolkit pathcheck README.md --type file` | Existence, entry type, size and permission checks without reading file contents |
+| `devops-toolkit dirsize . --top 5` | Regular file count, total bytes and largest files without following symlinks |
+| `devops-toolkit netinfo --up-only` | Network interface status, MTU, speed and IP addresses (loopback hidden by default) |
+| `devops-toolkit archivecheck backup.zip` | ZIP integrity check and zip-slip / absolute-path member audit |
+| `devops-toolkit timecheck --max-skew-seconds 60` | UTC/local timestamps, epoch and optional HTTP `Date` clock-skew check |
 | `devops-toolkit uptime http://localhost:8000/ --expect 200` | HTTP status and time to response headers |
 | `devops-toolkit logs examples/service.txt --fail-on-error` | Counts by severity in plain text or gzip files |
 | `devops-toolkit backup examples backups --exclude .env` | Verified ZIP path, regular file count and size in bytes |
