@@ -2,9 +2,9 @@
 
 [![Verify toolkit](https://github.com/akashjha18/devops-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/akashjha18/devops-toolkit/actions/workflows/ci.yml)
 
-Eight command-line tools for host health, endpoint availability, log triage,
-and local file backups. Each prints one JSON document and sets an exit code
-that a scheduler or automation script can use.
+Thirteen command-line tools for host health, network and TLS diagnostics,
+environment checks, log triage, and local file backups. Each prints one JSON
+document and sets an exit code that a scheduler or automation script can use.
 
 ## Install
 
@@ -64,6 +64,11 @@ the full argument list. Use only endpoints you are authorized to check.
 | `devops-toolkit memory --swap --warn 90` | RAM usage, available bytes and optional swap details |
 | `devops-toolkit disk . --warn 80` | Capacity, free bytes and utilization of the selected filesystem |
 | `devops-toolkit connect localhost 8000 --timeout 3` | Whether one TCP connection succeeded and elapsed milliseconds |
+| `devops-toolkit dns example.com --family ipv4` | Sorted unique resolved IP addresses and lookup latency |
+| `devops-toolkit tls example.com --min-days 14` | Verified TLS certificate expiry, issuer, SAN count and protocol |
+| `devops-toolkit envcheck APP_ENV APP_SECRET` | Presence/emptiness check for required env vars without revealing values |
+| `devops-toolkit ports --proto tcp --port 8000` | Local listening TCP/UDP sockets filtered by protocol or port |
+| `devops-toolkit procs --sort cpu --limit 10` | Top host processes by CPU or memory without exposing command lines |
 | `devops-toolkit uptime http://localhost:8000/ --expect 200` | HTTP status and time to response headers |
 | `devops-toolkit logs examples/service.txt --fail-on-error` | Counts by severity in plain text or gzip files |
 | `devops-toolkit backup examples backups --exclude .env` | Verified ZIP path, regular file count and size in bytes |
