@@ -76,7 +76,7 @@ the full argument list. Use only endpoints you are authorized to check.
 | `devops-toolkit netinfo --up-only` | Network interface status, MTU, speed and IP addresses (loopback hidden by default) |
 | `devops-toolkit archivecheck backup.zip` | ZIP integrity check and zip-slip / absolute-path member audit |
 | `devops-toolkit timecheck --max-skew-seconds 60` | UTC/local timestamps, epoch and optional HTTP `Date` clock-skew check |
-| `devops-toolkit jsoncheck config.json --strict-keys` | JSON syntax validation, root type/item counts and duplicate-key check |
+| `devops-toolkit jsoncheck config.json --strict-keys` | JSON syntax validation, root type/item counts, duplicate-key check and opt-in `--allow-bom` for Windows UTF-8 BOM files |
 | `devops-toolkit linecount README.md` | Streaming total, non-empty, blank line and byte counts |
 | `devops-toolkit uptime http://localhost:8000/ --expect 200` | HTTP status and time to response headers |
 | `devops-toolkit logs examples/service.txt --fail-on-error` | Counts by severity in plain text or gzip files |

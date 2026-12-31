@@ -19,6 +19,8 @@ def configure(parser):
     parser.add_argument("paths", nargs="+", type=Path, help="JSON files to validate")
     parser.add_argument("--strict-keys", action="store_true",
                         help="fail when an object contains duplicate keys")
+    parser.add_argument("--allow-bom", action="store_true",
+                        help="accept UTF-8 BOM-prefixed JSON files (e.g., Windows PowerShell output)")
 
 
 def run(args):
@@ -32,9 +34,10 @@ def run(args):
             results.append({"path": str(path), "ok": False, "error": "NotAFile"})
             continue
 
-        size = path.stat().st_size
         try:
-            text = path.read_text(encoding="utf-8")
+            size = path.stat().st_size
+            encoding = "utf-8-sig" if args.allow_bom else "utf-8"
+            text = path.read_text(encoding=encoding)
             hook = _strict_object_pairs if args.strict_keys else None
             data = json.loads(text, object_pairs_hook=hook)
             entry = {
@@ -56,11 +59,10 @@ def run(args):
                 "line": exc.lineno,
                 "column": exc.colno,
             })
-        except (ValueError, UnicodeDecodeError) as exc:
+        except (ValueError, UnicodeDecodeError, OSError) as exc:
             all_ok = False
             results.append({
                 "path": str(path),
-                "bytes": size,
                 "ok": False,
                 "error": type(exc).__name__,
             })
