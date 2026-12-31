@@ -42,3 +42,16 @@ class JsonCheckCommandTests(unittest.TestCase):
             dup.write_text('{"a": 1, "a": 2}', encoding="utf-8")
             self.assertTrue(self.invoke("jsoncheck", str(dup))["ok"])
             self.assertFalse(self.invoke("jsoncheck", str(dup), "--strict-keys", status=1)["ok"])
+
+    def test_utf8_bom_rejected_by_default_and_accepted_with_allow_bom(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bom_file = Path(tmp, "bom.json")
+            bom_file.write_text('{"ok": true}', encoding="utf-8-sig")
+            default_res = self.invoke("jsoncheck", str(bom_file), status=1)
+            self.assertFalse(default_res["ok"])
+            self.assertEqual(default_res["files"][0]["error"], "JSONDecodeError")
+
+            allow_res = self.invoke("jsoncheck", str(bom_file), "--allow-bom", status=0)
+            self.assertTrue(allow_res["ok"])
+            self.assertEqual(allow_res["files"][0]["root_type"], "dict")
+            self.assertEqual(allow_res["files"][0]["items"], 1)
